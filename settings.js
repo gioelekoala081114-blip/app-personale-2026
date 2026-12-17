@@ -23,3 +23,5 @@ const settings = {
 };
 
 module.exports = settings;
+const http = require('http');
+http.createServer((req, res) => res.end('Bot attivo')).listen(process.env.PORT || 8080);
