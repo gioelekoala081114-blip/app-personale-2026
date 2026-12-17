@@ -1,3 +1,4 @@
+
 require('dotenv').config();
 
 const settings = {
@@ -22,6 +23,4 @@ const settings = {
   princeApiKey: process.env.PRINCE_API_KEY || 'prince',
 };
 
-module.exports = settings;
-const http = require('http');
-http.createServer((req, res) => res.end('Bot attivo')).listen(process.env.PORT || 8080);
+
