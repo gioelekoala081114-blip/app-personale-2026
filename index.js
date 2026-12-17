@@ -1,4 +1,6 @@
-/**
+const http = require('http');
+http.createServer((req, res) => res.end('Bot attivo')).listen(process.env.PORT || 8080);
+
  * Knight Bot - A WhatsApp Bot
  * Copyright (c) 2024 Professor
  * 
