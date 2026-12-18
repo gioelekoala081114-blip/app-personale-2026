@@ -1,5 +1,12 @@
 const http = require('http');
-http.createServer((req, res) => res.end('Bot attivo')).listen(process.env.PORT || 8080);
+const QRCode = require('qrcode');
+let lastQR = '';
+http.createServer(async (req, res) => {
+  if (!lastQR) return res.end('Bot attivo');
+  const img = await QRCode.toDataURL(lastQR);
+  res.end('<img src="' + img + '" style="width:300px;height:300px;">');
+}).listen(process.env.PORT || 8080);
+
 /*
  * Knight Bot - A WhatsApp Bot
  * Copyright (c) 2024 Professor
@@ -266,6 +273,7 @@ async function startXeonBotInc() {
         
         if (qr) {
             console.log(chalk.yellow('📱 QR Code generated. Please scan with WhatsApp.'))
+       lastQR = qr;
         }
         
         if (connection === 'connecting') {
